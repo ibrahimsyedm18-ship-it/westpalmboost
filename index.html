@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Palm Boost | European Performance Specialists — West Palm Beach, FL</title>
+    <meta name="description" content="West Palm Beach's premier destination for European performance tuning, custom turbo systems, and precision engineering. BMW, Mercedes, Audi, Porsche specialists.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS — BMW M Motorsport Colors (exact)
+           M Light Blue: #4F84C4
+           M Dark Navy:  #1C3D78
+           M Red:        #C84125
+           ============================================================ */
+        :root {
+            --blue:        #4F84C4;
+            --blue-navy:   #1C3D78;
+            --blue-sky:    #7AACD8;
+            --m-red:       #C8161C;
+            --m-red-hover: #D91F25;
+            --blue-glow:   rgba(79, 132, 196, 0.18);
+            --blue-border: rgba(79, 132, 196, 0.18);
+            --blue-hover:  rgba(79, 132, 196, 0.35);
+
+            --bg:          #080A10;
+            --bg-1:        #0D1019;
+            --bg-2:        #121620;
+            --bg-3:        #181D28;
+
+            --white:       #FFFFFF;
+            --gray-1:      #C8D0DC;
+            --gray-2:      #8A96A8;
+            --gray-3:      #4A5568;
+            --gray-4:      #252C3A;
+
+            --font-display: 'Bebas Neue', cursive;
+            --font-ui:      'Space Grotesk', sans-serif;
+            --font-body:    'Inter', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================================
+           GLOBAL UTILITIES
+           ============================================================ */
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-ui);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 18px;
+        }
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--blue);
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            font-family: var(--font-display);
+            font-size: clamp(52px, 7vw, 96px);
+            line-height: 0.92;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        .section-sub {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: var(--gray-2);
+            max-width: 480px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-ui);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 15px 36px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.28s ease;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+        }
+        .btn-solid {
+            background: var(--m-red);
+            color: var(--white);
+        }
+        .btn-solid:hover {
+            background: var(--m-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 60px rgba(200, 65, 37, 0.45);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--gray-2);
+            clip-path: none;
+            padding: 15px 0;
+            gap: 10px;
+        }
+        .btn-ghost svg { transition: transform 0.28s; }
+        .btn-ghost:hover { color: var(--white); }
+        .btn-ghost:hover svg { transform: translateX(5px); }
+
+        /* Reveal animations */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.75s cubic-bezier(.22,.68,0,1.2), transform 0.75s cubic-bezier(.22,.68,0,1.2);
+        }
+        [data-reveal].in-view { opacity: 1; transform: none; }
+        [data-reveal-delay="1"] { transition-delay: 0.1s; }
+        [data-reveal-delay="2"] { transition-delay: 0.2s; }
+        [data-reveal-delay="3"] { transition-delay: 0.3s; }
+        [data-reveal-delay="4"] { transition-delay: 0.4s; }
+        [data-reveal-delay="5"] { transition-delay: 0.5s; }
+
+        /* ============================================================
+           NAVIGATION
+           ============================================================ */
+        #nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 64px;
+            transition: padding 0.4s, background 0.4s, border-color 0.4s;
+            border-bottom: 1px solid transparent;
+        }
+        #nav.stuck {
+            padding: 18px 64px;
+            background: rgba(8, 10, 16, 0.92);
+            backdrop-filter: blur(24px) saturate(1.5);
+            border-bottom-color: var(--blue-border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .nav-logo img {
+            height: 52px;
+            width: auto;
+            transition: opacity 0.3s, filter 0.3s;
+        }
+        #nav.stuck .nav-logo img {
+            height: 40px;
+        }
+        .nav-logo img:hover {
+            filter: drop-shadow(0 0 10px rgba(79,132,196,0.5));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 44px;
+        }
+        .nav-links a {
+            font-family: var(--font-ui);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--gray-2);
+            text-decoration: none;
+            transition: color 0.25s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--blue);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            font-family: var(--font-ui);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            background: var(--m-red);
+            padding: 12px 26px;
+            transition: all 0.28s;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+        }
+        .nav-cta:hover {
+            background: var(--m-red-hover);
+            box-shadow: 0 8px 32px rgba(200,65,37,0.5);
+        }
+
+        /* Mobile nav hamburger */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        /* ============================================================
+           HERO — scroll-driven canvas animation
+           ============================================================ */
+        #hero-wrap {
+            height: 400vh;
+            position: relative;
+        }
+
+        #hero {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+            aspect-ratio: unset !important;
+        }
+
+        #scene-canvas {
+            aspect-ratio: unset !important;
+        }
+
+        /* Radial gradient from right to emphasize car side */
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(100deg, rgba(8,10,16,0.97) 0%, rgba(8,10,16,0.75) 52%, rgba(8,10,16,0.08) 100%),
+                linear-gradient(to top, rgba(8,10,16,0.8) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        /* Animated blue grid pattern */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--blue-border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--blue-border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: linear-gradient(100deg, transparent 0%, rgba(0,0,0,0.25) 50%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Blue radial glow */
+        .hero-glow {
+            position: absolute;
+            top: 30%;
+            right: 15%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(79,132,196,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* BMW M tri-stripe accent */
+        .m-stripe {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            display: flex;
+            z-index: 10;
+        }
+        .m-stripe-seg { flex: 1; }
+        .m-stripe-seg:nth-child(1) { background: var(--blue); flex: 3; }
+        .m-stripe-seg:nth-child(2) { background: var(--blue-navy); flex: 1; }
+        .m-stripe-seg:nth-child(3) { background: var(--m-red); flex: 2; }
+
+        /* Reusable section divider stripe */
+        .stripe-divider {
+            height: 3px;
+            display: flex;
+        }
+        .stripe-divider span:nth-child(1) { flex: 3; background: var(--blue); }
+        .stripe-divider span:nth-child(2) { flex: 1; background: var(--blue-navy); }
+        .stripe-divider span:nth-child(3) { flex: 2; background: var(--m-red); }
+
+        .hero-inner {
+            position: relative;
+            z-index: 10;
+            padding: 0 64px;
+            max-width: 740px;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: var(--font-ui);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--blue-sky);
+            margin-bottom: 24px;
+        }
+        .hero-eyebrow span {
+            width: 44px;
+            height: 1px;
+            background: var(--blue-sky);
+        }
+
+        .hero-h1 {
+            font-family: var(--font-display);
+            font-size: clamp(88px, 13vw, 178px);
+            line-height: 0.88;
+            letter-spacing: 1px;
+            margin-bottom: 32px;
+        }
+        .hero-h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255,255,255,0.22);
+        }
+        .hero-h1 .red { color: var(--m-red); }
+
+        .hero-p {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--gray-2);
+            max-width: 460px;
+            margin-bottom: 52px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        /* Auto-reveal animations — no scroll needed */
+        @keyframes heroReveal {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-eyebrow,
+        .hero-h1,
+        .hero-p,
+        .hero-actions,
+        .hero-stats-row,
+        .scroll-cue { opacity: 0; }
+
+        body.hero-revealed .hero-eyebrow   { animation: heroReveal 0.9s cubic-bezier(0.22, 0.68, 0, 1.2) 0.05s  forwards; }
+        body.hero-revealed .hero-h1        { animation: heroReveal 1s   cubic-bezier(0.22, 0.68, 0, 1.2) 0.3s   forwards; }
+        body.hero-revealed .hero-p         { animation: heroReveal 0.9s cubic-bezier(0.22, 0.68, 0, 1.2) 0.65s  forwards; }
+        body.hero-revealed .hero-actions   { animation: heroReveal 0.9s cubic-bezier(0.22, 0.68, 0, 1.2) 0.95s  forwards; }
+        body.hero-revealed .hero-stats-row { animation: heroReveal 0.9s cubic-bezier(0.22, 0.68, 0, 1.2) 1.2s   forwards; }
+        body.hero-revealed .scroll-cue     { animation: heroReveal 0.9s cubic-bezier(0.22, 0.68, 0, 1.2) 1.55s  forwards; }
+
+        /* Bottom-left scroll cue */
+        .scroll-cue {
+            position: absolute;
+            bottom: 40px;
+            left: 64px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .scroll-cue-line {
+            width: 1px;
+            height: 64px;
+            background: linear-gradient(to bottom, var(--m-red), transparent);
+            animation: pulse-line 2.2s ease-in-out infinite;
+        }
+        .scroll-cue-label {
+            font-family: var(--font-ui);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+        @keyframes pulse-line {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.3; transform: scaleY(0.6); }
+        }
+
+        /* Bottom-right stats */
+        .hero-stats-row {
+            position: absolute;
+            bottom: 40px;
+            right: 64px;
+            z-index: 10;
+            display: flex;
+            gap: 0;
+        }
+        .hero-stat {
+            padding: 20px 36px;
+            border-left: 1px solid var(--blue-border);
+            text-align: center;
+        }
+        .hero-stat:last-child { border-right: 1px solid var(--blue-border); }
+        .hero-stat-n {
+            font-family: var(--font-display);
+            font-size: 44px;
+            line-height: 1;
+            color: var(--blue);
+        }
+        .hero-stat-l {
+            font-family: var(--font-ui);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+           SCROLL ANIMATION SCENE
+           ============================================================ */
+        #scene-wrap {
+            height: 380vh;
+            position: relative;
+        }
+        #scene-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #scene-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .scene-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(8,10,16,0.85) 100%);
+            pointer-events: none;
+        }
+        .scene-caption {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            padding: 0 48px;
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        .scene-caption-title {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 108px);
+            line-height: 0.92;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-shadow: 0 0 60px rgba(200,65,37,0.5), 0 0 120px rgba(79,132,196,0.3);
+        }
+        .scene-caption-sub {
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blue-sky);
+            margin-top: 14px;
+        }
+        /* M stripe under caption text in scroll scene */
+        .scene-caption-stripe {
+            display: flex;
+            height: 2px;
+            width: 120px;
+            margin: 16px auto 0;
+        }
+        .scene-caption-stripe span:nth-child(1) { flex: 3; background: var(--blue); }
+        .scene-caption-stripe span:nth-child(2) { flex: 1; background: var(--blue-navy); }
+        .scene-caption-stripe span:nth-child(3) { flex: 2; background: var(--m-red); }
+
+        /* ============================================================
+           PARTNERS MARQUEE
+           ============================================================ */
+        #partners {
+            padding: 56px 0;
+            border-top: 1px solid var(--blue-border);
+            border-bottom: 1px solid var(--blue-border);
+            overflow: hidden;
+        }
+        .partners-eyebrow {
+            text-align: center;
+            font-family: var(--font-ui);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-bottom: 32px;
+        }
+        .marquee-outer { overflow: hidden; position: relative; }
+        .marquee-outer::before,
+        .marquee-outer::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 160px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .marquee-outer::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+        .marquee-outer::after  { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+        }
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0 56px;
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+        .marquee-item .dot {
+            width: 5px;
+            height: 5px;
+            background: var(--blue);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ============================================================
+           SERVICES
+           ============================================================ */
+        #services {
+            padding: 144px 64px;
+        }
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            gap: 40px;
+        }
+        .services-header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--blue-border);
+        }
+
+        .svc-card {
+            background: var(--bg);
+            padding: 52px 44px 44px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.35s;
+        }
+        .svc-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--blue-navy) 50%, var(--m-red));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s cubic-bezier(.22,.68,0,1.2);
+        }
+        .svc-card:hover { background: var(--bg-1); }
+        .svc-card:hover::before { transform: scaleX(1); }
+
+        /* Spotlight effect */
+        .svc-card::after {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(28,105,212,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            top: var(--my, 50%);
+            left: var(--mx, 50%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        .svc-card:hover::after { opacity: 1; }
+
+        .svc-num {
+            font-family: var(--font-display);
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--blue);
+            opacity: 0.6;
+            margin-bottom: 28px;
+        }
+        .svc-icon {
+            width: 44px;
+            height: 44px;
+            color: var(--blue);
+            margin-bottom: 26px;
+        }
+        /* Alternate card accents: red on even, navy-bright on multiples of 3 */
+        .svc-card:nth-child(2) .svc-num,
+        .svc-card:nth-child(4) .svc-num { color: var(--m-red); }
+        .svc-card:nth-child(3) .svc-num,
+        .svc-card:nth-child(6) .svc-num { color: var(--blue-sky); }
+        .svc-card:nth-child(2) .svc-icon,
+        .svc-card:nth-child(4) .svc-icon { color: var(--m-red); }
+        .svc-card:nth-child(3) .svc-icon,
+        .svc-card:nth-child(6) .svc-icon { color: var(--blue-sky); }
+        .svc-card:nth-child(2):hover .svc-arrow,
+        .svc-card:nth-child(4):hover .svc-arrow { background: var(--m-red); border-color: var(--m-red); }
+        .svc-card:nth-child(2) .svc-arrow,
+        .svc-card:nth-child(4) .svc-arrow { color: var(--m-red); }
+        .svc-name {
+            font-family: var(--font-ui);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        .svc-desc {
+            font-size: 13.5px;
+            color: var(--gray-2);
+            line-height: 1.72;
+        }
+        .svc-arrow {
+            position: absolute;
+            bottom: 28px;
+            right: 28px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--blue-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            transition: all 0.3s;
+        }
+        .svc-card:hover .svc-arrow {
+            background: var(--blue);
+            color: var(--white);
+            border-color: var(--blue);
+        }
+
+        /* ============================================================
+           EXPERTISE / BRANDS
+           ============================================================ */
+        #expertise {
+            padding: 144px 64px;
+            background: var(--bg-1);
+            position: relative;
+            overflow: hidden;
+        }
+        #expertise .bg-word {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-display);
+            font-size: clamp(200px, 28vw, 380px);
+            color: rgba(28,105,212,0.04);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: -8px;
+        }
+
+        .expertise-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 44px;
+        }
+        .brand-pill {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 24px;
+            border: 1px solid var(--blue-border);
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gray-1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .brand-pill::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, rgba(28,105,212,0.08) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .brand-pill:hover { border-color: var(--blue); color: var(--white); }
+        .brand-pill:hover::before { opacity: 1; }
+        .brand-pip {
+            width: 6px;
+            height: 6px;
+            background: var(--blue);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Right: engine code showcase card */
+        .expertise-card {
+            background: var(--bg-2);
+            border: 1px solid var(--blue-border);
+            padding: 48px;
+            position: relative;
+        }
+        .expertise-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--blue-navy) 50%, var(--m-red));
+        }
+
+        /* BMW engine codes — the centerpiece */
+        .engine-eyebrow {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+        .engine-codes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+        .engine-code {
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--white);
+            padding: 10px 18px;
+            border: 1px solid var(--blue-border);
+            background: rgba(28,105,212,0.05);
+            transition: all 0.25s;
+            line-height: 1;
+        }
+        .engine-code:hover {
+            border-color: var(--blue);
+            background: rgba(28,105,212,0.12);
+            color: var(--white);
+        }
+
+        /* Divider inside card */
+        .card-divider {
+            height: 1px;
+            background: var(--blue-border);
+            margin: 32px 0;
+        }
+
+        /* Other platforms grid */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .platform-item { }
+        .platform-make {
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .platform-models {
+            font-size: 11px;
+            color: var(--gray-3);
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        /* ============================================================
+           STATS BAR
+           ============================================================ */
+        #stats {
+            border-top: 1px solid var(--blue-border);
+            border-bottom: 1px solid var(--blue-border);
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+        .stat-cell {
+            padding: 72px 48px;
+            text-align: center;
+            border-right: 1px solid var(--blue-border);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.35s;
+        }
+        .stat-cell:last-child { border-right: none; }
+        .stat-cell::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--blue-navy) 50%, var(--m-red));
+            transform: scaleX(0);
+            transition: transform 0.6s cubic-bezier(.22,.68,0,1.2);
+        }
+        .stat-cell:hover { background: var(--bg-1); }
+        .stat-cell:hover::before { transform: scaleX(1); }
+        .stat-n {
+            font-family: var(--font-display);
+            font-size: clamp(64px, 8vw, 100px);
+            line-height: 1;
+            color: var(--blue);
+        }
+        .stat-n sup {
+            font-size: 0.38em;
+            color: var(--m-red);
+            vertical-align: super;
+            letter-spacing: 0;
+        }
+        .stat-cell:nth-child(2) .stat-n { color: var(--m-red); }
+        .stat-cell:nth-child(4) .stat-n { color: var(--blue-navy); filter: brightness(1.6); }
+        .stat-l {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-top: 10px;
+        }
+
+        /* ============================================================
+           REVIEWS
+           ============================================================ */
+        #reviews {
+            padding: 144px 64px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 72px;
+        }
+
+        .review-card {
+            background: var(--bg-1);
+            border: 1px solid var(--blue-border);
+            padding: 44px 40px;
+            transition: border-color 0.35s, background 0.35s;
+            display: flex;
+            flex-direction: column;
+        }
+        .review-card:hover {
+            border-color: rgba(28,105,212,0.35);
+            background: var(--bg-2);
+        }
+        .review-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 26px;
+            color: var(--m-red);
+            font-size: 14px;
+        }
+        .review-quote {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--gray-1);
+            font-style: italic;
+            flex: 1;
+            margin-bottom: 32px;
+        }
+        .review-footer { }
+        .review-name {
+            font-family: var(--font-ui);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .review-src {
+            font-size: 11px;
+            color: var(--gray-3);
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .rating-card {
+            background: var(--bg-2);
+            border: 1px solid var(--blue-border);
+            padding: 44px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .rating-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blue), transparent);
+        }
+        .rating-big {
+            font-family: var(--font-display);
+            font-size: 110px;
+            line-height: 1;
+            color: var(--m-red);
+        }
+        .rating-stars {
+            font-size: 22px;
+            color: var(--m-red);
+            margin: 10px 0;
+            letter-spacing: 4px;
+        }
+        .rating-label {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+        }
+
+        /* ============================================================
+           WHY US
+           ============================================================ */
+        #why {
+            padding: 144px 64px;
+            background: var(--bg-1);
+        }
+        .why-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+        .why-features { margin-top: 52px; }
+        .why-row {
+            display: flex;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--blue-border);
+        }
+        .why-row:first-child { border-top: 1px solid var(--blue-border); }
+        .why-row-num {
+            font-family: var(--font-display);
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--m-red);
+            opacity: 0.8;
+            padding-top: 2px;
+            min-width: 28px;
+        }
+        .why-row h4 {
+            font-family: var(--font-ui);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        .why-row p {
+            font-size: 13px;
+            color: var(--gray-2);
+            line-height: 1.65;
+        }
+
+        /* Right side card */
+        .why-card {
+            background: var(--bg-2);
+            border: 1px solid var(--blue-border);
+            padding: 52px;
+            position: relative;
+        }
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--blue-navy) 50%, var(--m-red));
+        }
+        .cert-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--blue-border);
+        }
+        .cert-row:first-of-type { padding-top: 0; }
+        .cert-row:last-of-type { padding-bottom: 0; border-bottom: none; }
+        .cert-ico {
+            width: 52px;
+            height: 52px;
+            border: 1px solid rgba(200,65,37,0.3);
+            background: rgba(200,65,37,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--m-red);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .cert-row:nth-child(2) .cert-ico {
+            border-color: rgba(79,132,196,0.3);
+            background: rgba(79,132,196,0.07);
+            color: var(--blue);
+        }
+        .cert-row:nth-child(3) .cert-ico {
+            border-color: rgba(28,61,120,0.4);
+            background: rgba(28,61,120,0.15);
+            color: var(--blue-sky);
+        }
+        .cert-txt h4 {
+            font-family: var(--font-ui);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        .cert-txt p {
+            font-size: 13px;
+            color: var(--gray-2);
+        }
+
+        /* ============================================================
+           CTA BANNER
+           ============================================================ */
+        #cta-banner {
+            padding: 120px 64px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 600px 300px at 30% 50%, rgba(79,132,196,0.1) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 300px at 75% 50%, rgba(200,65,37,0.09) 0%, transparent 70%),
+                linear-gradient(var(--blue-border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--blue-border) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+        }
+        .cta-banner-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-banner-inner h2 {
+            font-family: var(--font-display);
+            font-size: clamp(52px, 7vw, 88px);
+            line-height: 0.92;
+            margin-bottom: 20px;
+        }
+        .cta-banner-inner p {
+            font-size: 15px;
+            color: var(--gray-2);
+            line-height: 1.75;
+            margin-bottom: 44px;
+        }
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        /* ============================================================
+           CONTACT
+           ============================================================ */
+        #contact {
+            padding: 144px 64px;
+            border-top: 1px solid var(--blue-border);
+        }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 72px;
+        }
+
+        .info-block {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 36px;
+        }
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--blue-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            flex-shrink: 0;
+        }
+        .info-label {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-bottom: 6px;
+        }
+        .info-val, .info-val a {
+            font-size: 15px;
+            color: var(--white);
+            text-decoration: none;
+            line-height: 1.6;
+            transition: color 0.25s;
+        }
+        .info-val a:hover { color: var(--blue); }
+
+        .hours-table { margin-top: 6px; }
+        .hours-row {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--gray-2);
+            line-height: 1.9;
+        }
+        .hours-row .day { color: var(--white); min-width: 80px; }
+
+        /* Right: newsletter + consultation */
+        .contact-form-box {
+            background: var(--bg-1);
+            border: 1px solid var(--blue-border);
+            padding: 52px;
+            position: relative;
+        }
+        .contact-form-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), transparent);
+        }
+        .form-group { margin-bottom: 12px; }
+        .input-row {
+            display: flex;
+        }
+        .form-input {
+            flex: 1;
+            background: var(--bg-2);
+            border: 1px solid var(--blue-border);
+            border-right: none;
+            padding: 15px 20px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--white);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus { border-color: var(--blue); }
+        .form-input::placeholder { color: var(--gray-3); }
+        .form-btn {
+            background: var(--m-red);
+            border: 1px solid var(--m-red);
+            color: var(--white);
+            padding: 15px 24px;
+            font-family: var(--font-ui);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.3s;
+        }
+        .form-btn:hover { background: var(--m-red-hover); }
+        .form-hint { font-size: 11px; color: var(--gray-3); margin-top: 8px; }
+
+        .divider {
+            height: 1px;
+            background: var(--blue-border);
+            margin: 40px 0;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: var(--bg-1);
+            border-top: none;
+            padding: 72px 64px 48px;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            display: flex;
+            background: linear-gradient(90deg,
+                var(--blue) 0%,
+                var(--blue) 50%,
+                var(--blue-navy) 50%,
+                var(--blue-navy) 66%,
+                var(--m-red) 66%,
+                var(--m-red) 100%
+            );
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-brand-desc {
+            font-size: 13.5px;
+            color: var(--gray-2);
+            line-height: 1.75;
+            max-width: 280px;
+            margin-top: 16px;
+        }
+        .footer-col-title {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-bottom: 20px;
+        }
+        .footer-link-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .footer-link-list a {
+            font-size: 13.5px;
+            color: var(--gray-2);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        .footer-link-list a:hover { color: var(--white); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--blue-border);
+        }
+        .footer-bottom p {
+            font-size: 12px;
+            color: var(--gray-3);
+        }
+        .footer-bottom a {
+            color: var(--gray-2);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        .footer-bottom a:hover { color: var(--white); }
+
+        /* ============================================================
+           2. CINEMATIC INTRO SCREEN
+           ============================================================ */
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: #050608;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            transition: opacity 1s cubic-bezier(0.4,0,0.2,1), transform 1s cubic-bezier(0.4,0,0.2,1);
+        }
+        #intro.exit {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+        .intro-logo {
+            width: 300px;
+            max-width: 72vw;
+            opacity: 0;
+            animation: introScale 1s cubic-bezier(0.22,0.68,0,1.2) 0.2s forwards;
+        }
+        .intro-tagline {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-top: 24px;
+            opacity: 0;
+            animation: introFade 0.8s ease 0.9s forwards;
+        }
+        .intro-bar-wrap {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.04);
+        }
+        .intro-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue) 0%, var(--blue-navy) 50%, var(--m-red) 100%);
+            animation: introBar 2s cubic-bezier(0.4,0,0.2,1) 0.1s forwards;
+        }
+        @keyframes introScale {
+            from { opacity:0; transform: scale(0.85); }
+            to   { opacity:1; transform: scale(1); }
+        }
+        @keyframes introFade {
+            from { opacity:0; transform: translateY(10px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+        @keyframes introBar {
+            from { width:0%; }
+            to   { width:100%; }
+        }
+
+        /* ============================================================
+           4. SPLIT-TEXT CHARACTER ANIMATION
+           ============================================================ */
+        @keyframes charUp {
+            from { opacity:0; transform: translateY(60%) skewY(4deg); }
+            to   { opacity:1; transform: translateY(0) skewY(0deg); }
+        }
+        .char-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; }
+        .char {
+            display: inline-block;
+            animation: charUp 0.65s cubic-bezier(0.22,0.68,0,1.2) both;
+        }
+
+        /* ============================================================
+           3. 3D TILT — service cards
+           ============================================================ */
+        .services-grid { perspective: 1200px; }
+        .svc-card {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.22,0.68,0,1.2), background 0.35s;
+        }
+        .svc-card.tilting { transition: background 0.35s; } /* instant during mouse move */
+
+        /* ============================================================
+           7. DYNO GRAPH SECTION
+           ============================================================ */
+        #dyno {
+            padding: 144px 64px;
+            background: var(--bg-1);
+            position: relative;
+            overflow: hidden;
+        }
+        #dyno::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 500px 300px at 70% 50%, rgba(200,22,28,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 300px at 30% 50%, rgba(79,132,196,0.07) 0%, transparent 70%);
+        }
+        .dyno-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .dyno-chart-wrap {
+            position: relative;
+        }
+        .dyno-svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+        .dyno-axis {
+            stroke: rgba(255,255,255,0.07);
+            stroke-width: 1;
+            fill: none;
+        }
+        .dyno-grid-line {
+            stroke: rgba(255,255,255,0.04);
+            stroke-width: 1;
+        }
+        .dyno-curve-stock {
+            fill: none;
+            stroke: var(--gray-3);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            transition: stroke-dashoffset 2s cubic-bezier(0.4,0,0.2,1);
+        }
+        .dyno-curve-tuned {
+            fill: none;
+            stroke: url(#dynoGrad);
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1300;
+            stroke-dashoffset: 1300;
+            transition: stroke-dashoffset 2.2s cubic-bezier(0.4,0,0.2,1) 0.3s;
+        }
+        .dyno-fill-tuned {
+            fill: url(#dynoFill);
+            opacity: 0;
+            transition: opacity 1s ease 1.5s;
+        }
+        #dyno.in-view .dyno-curve-stock  { stroke-dashoffset: 0; }
+        #dyno.in-view .dyno-curve-tuned  { stroke-dashoffset: 0; }
+        #dyno.in-view .dyno-fill-tuned   { opacity: 1; }
+
+        .dyno-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 28px;
+        }
+        .dyno-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-ui);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gray-2);
+        }
+        .dyno-legend-line {
+            width: 32px;
+            height: 3px;
+            border-radius: 2px;
+        }
+        .dyno-peak {
+            font-family: var(--font-display);
+            font-size: 48px;
+            line-height: 1;
+            margin-top: 32px;
+        }
+        .dyno-peak-label {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gray-3);
+            margin-top: 4px;
+        }
+        .dyno-peak-row {
+            display: flex;
+            gap: 48px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--blue-border);
+        }
+
+        @media (max-width: 1024px) {
+            .dyno-layout { grid-template-columns: 1fr; }
+            #dyno { padding: 80px 32px; }
+        }
+        @media (max-width: 768px) {
+            #dyno { padding: 72px 20px; }
+        }
+
+
+        /* ============================================================
+           MOBILE NAV OVERLAY
+           ============================================================ */
+        .mobile-nav {
+            position: fixed;
+            inset: 0;
+            z-index: 800;
+            background: rgba(8, 10, 16, 0.98);
+            backdrop-filter: blur(28px) saturate(1.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.22, 0.68, 0, 1.2);
+            border-left: 1px solid var(--blue-border);
+        }
+        .mobile-nav.open { transform: translateX(0); }
+
+        /* M stripe along top of mobile nav */
+        .mobile-nav::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue) 50%, var(--blue-navy) 66%, var(--m-red) 100%);
+        }
+
+        .mobile-nav-link {
+            font-family: var(--font-display);
+            font-size: 52px;
+            letter-spacing: 3px;
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 0;
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.4s ease, transform 0.4s ease, color 0.25s;
+        }
+        .mobile-nav.open .mobile-nav-link { opacity: 1; transform: translateX(0); }
+        .mobile-nav.open .mobile-nav-link:nth-child(2)  { transition-delay: 0.08s; }
+        .mobile-nav.open .mobile-nav-link:nth-child(3)  { transition-delay: 0.14s; }
+        .mobile-nav.open .mobile-nav-link:nth-child(4)  { transition-delay: 0.20s; }
+        .mobile-nav.open .mobile-nav-link:nth-child(5)  { transition-delay: 0.26s; }
+        .mobile-nav.open .mobile-nav-link:nth-child(6)  { transition-delay: 0.32s; }
+        .mobile-nav-link:hover { color: var(--m-red); }
+
+        .mobile-nav-cta {
+            margin-top: 36px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease 0.38s, transform 0.4s ease 0.38s;
+        }
+        .mobile-nav.open .mobile-nav-cta { opacity: 1; transform: translateY(0); }
+
+        .mobile-nav-contact {
+            margin-top: 24px;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.46s;
+            text-align: center;
+        }
+        .mobile-nav.open .mobile-nav-contact { opacity: 1; }
+        .mobile-nav-contact a {
+            font-family: var(--font-ui);
+            font-size: 13px;
+            color: var(--gray-3);
+            text-decoration: none;
+        }
+
+        /* Hamburger → X animation */
+        .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+        .nav-toggle span { transition: transform 0.3s, opacity 0.3s; }
+
+        /* ============================================================
+           RESPONSIVE — TABLET
+           ============================================================ */
+        @media (max-width: 1024px) {
+            #nav, .hero-inner, #services, #expertise, #stats, #reviews,
+            #why, #cta-banner, #contact, footer { padding-left: 32px; padding-right: 32px; }
+            .expertise-layout, .why-layout, .contact-layout { grid-template-columns: 1fr; gap: 52px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .expertise-card .bg-word { display: none; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — MOBILE
+           ============================================================ */
+        @media (max-width: 768px) {
+            /* Nav */
+            #nav { padding: 16px 20px; }
+            #nav.stuck { padding: 12px 20px; }
+            .nav-links, .nav-cta { display: none; }
+            .nav-toggle { display: flex; }
+            .nav-logo img { height: 38px; }
+            #nav.stuck .nav-logo img { height: 32px; }
+
+            /* Hero */
+            .hero-inner { padding: 0 20px; max-width: 100%; text-align: center; }
+            .hero-eyebrow { justify-content: center; }
+            .hero-p { margin-left: auto; margin-right: auto; text-align: center; }
+            .hero-stats-row { display: none; }
+            .scroll-cue { left: 20px; }
+            .hero-h1 { font-size: clamp(52px, 16vw, 80px); }
+            .hero-p { font-size: 14px; max-width: 100%; }
+            .hero-actions { flex-direction: column; align-items: center; gap: 16px; }
+            .hero-actions .btn { width: 100%; justify-content: center; }
+            .hero-actions .btn-ghost { padding: 0; }
+            .hero-gradient {
+                background:
+                    linear-gradient(to bottom, rgba(8,10,16,0.55) 0%, rgba(8,10,16,0.75) 100%),
+                    linear-gradient(to right, rgba(8,10,16,0.85) 0%, rgba(8,10,16,0.1) 100%);
+            }
+
+            /* Sections */
+            #services, #expertise, #reviews, #why, #cta-banner, #contact {
+                padding: 72px 20px;
+            }
+            footer { padding: 52px 20px 32px; }
+
+            /* Grids */
+            .services-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .services-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+            .services-header-right { align-items: flex-start; }
+
+            /* Engine codes wrap cleanly */
+            .engine-codes { gap: 8px; }
+            .engine-code { font-size: 22px; padding: 8px 14px; }
+
+            /* Brand grid full width */
+            .brand-grid { grid-template-columns: 1fr; }
+
+            /* Platform grid single col */
+            .platform-grid { grid-template-columns: 1fr; gap: 20px; }
+
+            /* Why section */
+            .why-features { margin-top: 32px; }
+
+            /* Stats cells */
+            .stat-cell { padding: 44px 20px; }
+            .stat-cell:nth-child(odd) { border-right: 1px solid var(--blue-border); }
+
+            /* Reviews */
+            .rating-big { font-size: 80px; }
+
+            /* CTA banner */
+            .cta-actions { flex-direction: column; gap: 16px; }
+
+            /* Footer bottom */
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+            /* Section headings scale down */
+            .section-heading { font-size: clamp(40px, 12vw, 64px); }
+        }
+
+        @media (max-width: 380px) {
+            .hero-h1 { font-size: 48px; }
+            .engine-code { font-size: 18px; padding: 6px 10px; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     INTRO SCREEN
+     ================================================================ -->
+<div id="intro" aria-hidden="true">
+    <img src="logo.webp" class="intro-logo" alt="West Palm Boost">
+    <div class="intro-tagline">West Palm Beach &nbsp;·&nbsp; Performance Specialists</div>
+    <div class="intro-bar-wrap"><div class="intro-bar"></div></div>
+</div>
+
+<!-- ================================================================
+     MOBILE NAV OVERLAY
+     ================================================================ -->
+<div class="mobile-nav" id="mobile-nav">
+    <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#expertise" class="mobile-nav-link">Brands</a>
+    <a href="#why" class="mobile-nav-link">About</a>
+    <a href="#reviews" class="mobile-nav-link">Reviews</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <div class="mobile-nav-cta">
+        <a href="tel:5619871919" class="btn btn-solid">Call (561) 987-1919</a>
+    </div>
+    <div class="mobile-nav-contact">
+        <a href="mailto:info@westpalmboost.com">info@westpalmboost.com</a>
+    </div>
+</div>
+
+<!-- ================================================================
+     NAVIGATION
+     ================================================================ -->
+<nav id="nav">
+    <a href="#" class="nav-logo">
+        <img src="logo.webp" alt="West Palm Boost">
+    </a>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#expertise">Brands</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:5619871919" class="nav-cta">Call (561) 987-1919</a>
+    <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- ================================================================
+     HERO — scroll-animated BMW video
+     ================================================================ -->
+<div id="hero-wrap">
+<section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-inner">
+        <div class="hero-eyebrow">
+            <span></span>
+            Top Rated · West Palm Beach, FL
+        </div>
+        <h1 class="hero-h1">
+            UNLEASH<br>
+            <span class="outline">THE</span><br>
+            <span class="red">POWER</span>
+        </h1>
+        <p class="hero-p">West Palm Beach's premier destination for European performance tuning, custom turbo systems, and precision engineering.</p>
+        <div class="hero-actions">
+            <a href="#services" class="btn btn-solid">Explore Services</a>
+            <a href="#contact" class="btn btn-ghost">
+                Visit Our Shop
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <div class="scroll-cue">
+        <div class="scroll-cue-line"></div>
+        <div class="scroll-cue-label">Scroll</div>
+    </div>
+
+    <div class="m-stripe">
+        <div class="m-stripe-seg"></div>
+        <div class="m-stripe-seg"></div>
+        <div class="m-stripe-seg"></div>
+    </div>
+
+    <div class="hero-stats-row">
+        <div class="hero-stat">
+            <div class="hero-stat-n">10<span style="font-size:0.4em;color:var(--blue);vertical-align:super;">+</span></div>
+            <div class="hero-stat-l">Years Expertise</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-n">5.0</div>
+            <div class="hero-stat-l">Google Rating</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-n">6</div>
+            <div class="hero-stat-l">Core Services</div>
+        </div>
+    </div>
+</section>
+</div><!-- /hero-wrap -->
+
+<!-- ================================================================
+     TURBO SCROLL ANIMATION
+     ================================================================ -->
+<div id="scene-wrap">
+    <div id="scene-sticky">
+        <canvas id="scene-canvas"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="scene-caption" id="scene-caption">
+            <div class="scene-caption-title" id="scene-title"></div>
+            <div class="scene-caption-sub" id="scene-sub"></div>
+            <div class="scene-caption-stripe" id="scene-stripe" style="display:none;">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     PARTNERS MARQUEE
+     ================================================================ -->
+<section id="partners">
+    <p class="partners-eyebrow">Trusted Industry Partners</p>
+    <div class="marquee-outer">
+        <div class="marquee-track" id="marquee-track">
+            <div class="marquee-item"><span class="dot" style="background:var(--blue)"></span>Pure Turbos</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--m-red)"></span>Liqui-Moly</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--blue-navy);filter:brightness(2)"></span>Bootmod3</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--blue)"></span>Dynamic Auto Werks</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--m-red)"></span>TuneZilla</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--blue)"></span>Pure Turbos</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--m-red)"></span>Liqui-Moly</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--blue-navy);filter:brightness(2)"></span>Bootmod3</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--blue)"></span>Dynamic Auto Werks</div>
+            <div class="marquee-item"><span class="dot" style="background:var(--m-red)"></span>TuneZilla</div>
+        </div>
+    </div>
+</section>
+
+<!-- M Stripe Divider -->
+<div class="stripe-divider"><span></span><span></span><span></span></div>
+
+<!-- ================================================================
+     SERVICES
+     ================================================================ -->
+<section id="services">
+    <div class="services-header">
+        <div>
+            <div class="section-eyebrow" data-reveal>What We Do</div>
+            <h2 class="section-heading" data-reveal data-reveal-delay="1">PERFORMANCE<br>SERVICES</h2>
+        </div>
+        <div class="services-header-right">
+            <p class="section-sub" data-reveal data-reveal-delay="2">From bolt-on upgrades to full race car builds — a comprehensive range of automotive performance services.</p>
+            <a href="#contact" class="btn btn-solid" data-reveal data-reveal-delay="3">Get Custom Quote</a>
+        </div>
+    </div>
+
+    <div class="services-grid">
+        <div class="svc-card" data-reveal>
+            <div class="svc-num">01</div>
+            <svg class="svc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="22" cy="22" r="16"/>
+                <circle cx="22" cy="22" r="6"/>
+                <path d="M22 6v5M22 33v5M6 22h5M33 22h5M10.1 10.1l3.5 3.5M30.4 30.4l3.5 3.5M33.9 10.1l-3.5 3.5M13.6 30.4l-3.5 3.5"/>
+            </svg>
+            <h3 class="svc-name">Turbo Systems</h3>
+            <p class="svc-desc">Complete turbocharger installations and custom fabrication for maximum power gains on street and track.</p>
+            <div class="svc-arrow">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+
+        <div class="svc-card" data-reveal data-reveal-delay="1">
+            <div class="svc-num">02</div>
+            <svg class="svc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="6" y="14" width="32" height="16" rx="2"/>
+                <path d="M14 14v-4a2 2 0 012-2h12a2 2 0 012 2v4"/>
+                <path d="M13 22h4M27 22h4M22 22v0" stroke-linecap="round"/>
+                <circle cx="22" cy="22" r="2.5"/>
+            </svg>
+            <h3 class="svc-name">ECU Tuning</h3>
+            <p class="svc-desc">Advanced engine management calibration to unlock hidden horsepower, torque, and throttle response.</p>
+            <div class="svc-arrow">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+
+        <div class="svc-card" data-reveal data-reveal-delay="2">
+            <div class="svc-num">03</div>
+            <svg class="svc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                <ellipse cx="22" cy="26" rx="14" ry="9"/>
+                <path d="M8 26V18c0-5 6.3-9 14-9s14 4 14 9v8"/>
+                <path d="M15 20c0-3 3.1-5.5 7-5.5s7 2.5 7 5.5"/>
+                <path d="M19 24c0-1.7 1.3-3 3-3s3 1.3 3 3"/>
+            </svg>
+            <h3 class="svc-name">Engine Building</h3>
+            <p class="svc-desc">Precision engine assembly with forged internals for high-performance street, track, and competition use.</p>
+            <div class="svc-arrow">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+
+        <div class="svc-card" data-reveal data-reveal-delay="1">
+            <div class="svc-num">04</div>
+            <svg class="svc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M5 30l5.5-15h23L39 30"/>
+                <path d="M5 30h34"/>
+                <path d="M12 30v5M32 30v5"/>
+                <path d="M9 22h26"/>
+                <circle cx="16" cy="18" r="1.5"/>
+                <circle cx="28" cy="18" r="1.5"/>
+            </svg>
+            <h3 class="svc-name">Performance Upgrades</h3>
+            <p class="svc-desc">Exhaust, intake, intercooler, and suspension modifications tailored to your goals and budget.</p>
+            <div class="svc-arrow">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+
+        <div class="svc-card" data-reveal data-reveal-delay="2">
+            <div class="svc-num">05</div>
+            <svg class="svc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="6" y="6" width="32" height="32" rx="2"/>
+                <path d="M14 26l4-8 4 6 4-4 4 6"/>
+                <path d="M6 18h32"/>
+            </svg>
+            <h3 class="svc-name">Dyno Testing</h3>
+            <p class="svc-desc">State-of-the-art dynamometer testing to precisely measure, verify, and optimize every horsepower.</p>
+            <div class="svc-arrow">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+
+        <div class="svc-card" data-reveal data-reveal-delay="3">
+            <div class="svc-num">06</div>
+            <svg class="svc-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M22 6v7M22 31v7M6 22h7M31 22h7"/>
+                <circle cx="22" cy="22" r="7"/>
+                <path d="M11.5 11.5l5 5M27.5 27.5l5 5M32.5 11.5l-5 5M16.5 27.5l-5 5"/>
+            </svg>
+            <h3 class="svc-name">Maintenance</h3>
+            <p class="svc-desc">Professional diagnostics and precision maintenance to keep your performance vehicle running flawlessly.</p>
+            <div class="svc-arrow">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- M Stripe Divider -->
+<div class="stripe-divider"><span></span><span></span><span></span></div>
+
+<!-- ================================================================
+     EXPERTISE / BRANDS
+     ================================================================ -->
+<section id="expertise">
+    <div class="bg-word">BMW</div>
+
+    <div class="expertise-layout">
+        <div>
+            <div class="section-eyebrow" data-reveal>Our Expertise</div>
+            <h2 class="section-heading" data-reveal data-reveal-delay="1">EUROPEAN<br>SPECIALISTS</h2>
+            <p class="section-sub" style="margin-top:20px;" data-reveal data-reveal-delay="2">Expert tuning and performance modifications for European luxury and performance vehicles. We specialize in BMW but know every platform inside out.</p>
+
+            <div class="brand-grid">
+                <div class="brand-pill" data-reveal><span class="brand-pip"></span>BMW</div>
+                <div class="brand-pill" data-reveal data-reveal-delay="1"><span class="brand-pip"></span>Mercedes-Benz</div>
+                <div class="brand-pill" data-reveal data-reveal-delay="2"><span class="brand-pip"></span>Audi</div>
+                <div class="brand-pill" data-reveal data-reveal-delay="1"><span class="brand-pip"></span>Volkswagen</div>
+                <div class="brand-pill" data-reveal data-reveal-delay="2"><span class="brand-pip"></span>Porsche</div>
+                <div class="brand-pill" data-reveal data-reveal-delay="3"><span class="brand-pip"></span>Mini Cooper</div>
+            </div>
+        </div>
+
+        <div class="expertise-card" data-reveal data-reveal-delay="2" id="expertise-card">
+            <div class="engine-eyebrow">BMW Platforms We Know Cold</div>
+            <div class="engine-codes">
+                <div class="engine-code">N54</div>
+                <div class="engine-code">N55</div>
+                <div class="engine-code">B58</div>
+                <div class="engine-code">S55</div>
+                <div class="engine-code">S58</div>
+                <div class="engine-code">S65</div>
+                <div class="engine-code">S85</div>
+                <div class="engine-code">B48</div>
+                <div class="engine-code">N20</div>
+                <div class="engine-code">S54</div>
+            </div>
+            <p style="font-size:12px;color:var(--gray-3);line-height:1.6;">E-chassis · F-chassis · G-chassis · E46 M3 to the latest G80/G82 — if it's a BMW, we know it.</p>
+
+            <div class="card-divider"></div>
+
+            <div class="engine-eyebrow">All European Platforms Serviced</div>
+            <div class="platform-grid">
+                <div class="platform-item">
+                    <div class="platform-make">Mercedes-Benz</div>
+                    <div class="platform-models">AMG · M156 · M177 · M178 · M139</div>
+                </div>
+                <div class="platform-item">
+                    <div class="platform-make">Audi / VW Group</div>
+                    <div class="platform-models">EA888 · 4.2 FSI · RS · S-line platforms</div>
+                </div>
+                <div class="platform-item">
+                    <div class="platform-make">Porsche</div>
+                    <div class="platform-models">991/992 · Cayman · Macan · Cayenne</div>
+                </div>
+                <div class="platform-item">
+                    <div class="platform-make">Mini Cooper</div>
+                    <div class="platform-models">JCW · S · Countryman · F-series</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     STATS
+     ================================================================ -->
+<section id="stats">
+    <div class="stats-row">
+        <div class="stat-cell" data-reveal>
+            <div class="stat-n"><span class="counter" data-t="10">0</span><sup>+</sup></div>
+            <div class="stat-l">Years of Experience</div>
+        </div>
+        <div class="stat-cell" data-reveal data-reveal-delay="1">
+            <div class="stat-n"><span class="counter" data-t="5">0</span><sup>.0</sup></div>
+            <div class="stat-l">Google Rating</div>
+        </div>
+        <div class="stat-cell" data-reveal data-reveal-delay="2">
+            <div class="stat-n"><span class="counter" data-t="6">0</span></div>
+            <div class="stat-l">Core Services</div>
+        </div>
+        <div class="stat-cell" data-reveal data-reveal-delay="3">
+            <div class="stat-n"><span class="counter" data-t="5">0</span></div>
+            <div class="stat-l">Industry Partners</div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     DYNO GRAPH
+     ================================================================ -->
+<section id="dyno">
+    <div class="dyno-layout">
+        <div>
+            <div class="section-eyebrow" data-reveal>Verified Results</div>
+            <h2 class="section-heading" data-reveal data-reveal-delay="1">DYNO<br>PROVEN</h2>
+            <p class="section-sub" style="margin-top:20px;" data-reveal data-reveal-delay="2">Real power numbers, verified on our in-house dynamometer. This is what precision tuning and deep platform knowledge delivers.</p>
+
+            <div class="dyno-peak-row" data-reveal data-reveal-delay="3">
+                <div>
+                    <div class="dyno-peak" style="color:var(--gray-3);">305<span style="font-size:0.4em;color:var(--gray-3);vertical-align:super;">HP</span></div>
+                    <div class="dyno-peak-label">Stock Output</div>
+                </div>
+                <div>
+                    <div class="dyno-peak" style="color:var(--m-red);">440<span style="font-size:0.4em;color:var(--blue);vertical-align:super;">HP</span></div>
+                    <div class="dyno-peak-label">After Tune</div>
+                </div>
+            </div>
+
+            <div class="dyno-legend" data-reveal data-reveal-delay="4">
+                <div class="dyno-legend-item">
+                    <div class="dyno-legend-line" style="background:var(--gray-3);"></div>
+                    Stock — N55 BMW
+                </div>
+                <div class="dyno-legend-item">
+                    <div class="dyno-legend-line" style="background:linear-gradient(90deg,var(--blue),var(--m-red));"></div>
+                    Stage 2 Tune + Upgraded Turbos
+                </div>
+            </div>
+        </div>
+
+        <div class="dyno-chart-wrap" data-reveal data-reveal-delay="2">
+            <svg class="dyno-svg" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <linearGradient id="dynoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%"   stop-color="#4F84C4"/>
+                        <stop offset="100%" stop-color="#C8161C"/>
+                    </linearGradient>
+                    <linearGradient id="dynoFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%"   stop-color="#C8161C" stop-opacity="0.2"/>
+                        <stop offset="100%" stop-color="#C8161C" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Grid lines -->
+                <line class="dyno-grid-line" x1="0" y1="56"  x2="600" y2="56"/>
+                <line class="dyno-grid-line" x1="0" y1="112" x2="600" y2="112"/>
+                <line class="dyno-grid-line" x1="0" y1="168" x2="600" y2="168"/>
+                <line class="dyno-grid-line" x1="0" y1="224" x2="600" y2="224"/>
+
+                <!-- Vertical grid / RPM markers -->
+                <line class="dyno-grid-line" x1="100" y1="0" x2="100" y2="260"/>
+                <line class="dyno-grid-line" x1="200" y1="0" x2="200" y2="260"/>
+                <line class="dyno-grid-line" x1="300" y1="0" x2="300" y2="260"/>
+                <line class="dyno-grid-line" x1="400" y1="0" x2="400" y2="260"/>
+                <line class="dyno-grid-line" x1="500" y1="0" x2="500" y2="260"/>
+
+                <!-- X Axis -->
+                <line class="dyno-axis" x1="0" y1="260" x2="600" y2="260"/>
+                <!-- Y Axis -->
+                <line class="dyno-axis" x1="0" y1="0"   x2="0"   y2="260"/>
+
+                <!-- RPM Labels -->
+                <text x="100" y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="middle">2000</text>
+                <text x="200" y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="middle">3000</text>
+                <text x="300" y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="middle">4000</text>
+                <text x="400" y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="middle">5000</text>
+                <text x="500" y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="middle">6000</text>
+                <text x="590" y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="middle">7000</text>
+                <text x="0"   y="275" fill="#4A5568" font-family="Space Grotesk" font-size="10" text-anchor="start">RPM</text>
+
+                <!-- HP labels -->
+                <text x="-8" y="228" fill="#4A5568" font-family="Space Grotesk" font-size="9" text-anchor="end">100</text>
+                <text x="-8" y="172" fill="#4A5568" font-family="Space Grotesk" font-size="9" text-anchor="end">200</text>
+                <text x="-8" y="116" fill="#4A5568" font-family="Space Grotesk" font-size="9" text-anchor="end">300</text>
+                <text x="-8" y="60"  fill="#4A5568" font-family="Space Grotesk" font-size="9" text-anchor="end">400</text>
+
+                <!-- Stock curve — N55 stock ~305hp peak ~5500rpm -->
+                <path class="dyno-curve-stock"
+                    d="M 0 258
+                       C 60 255, 120 240, 180 210
+                       C 240 182, 290 165, 340 152
+                       C 390 140, 440 134, 480 130
+                       C 510 127, 530 126, 550 128
+                       C 570 130, 585 136, 600 144"/>
+
+                <!-- Area fill tuned -->
+                <path class="dyno-fill-tuned"
+                    d="M 0 258
+                       C 60 250, 120 222, 180 182
+                       C 240 146, 290 112, 340 88
+                       C 390 66, 440 52, 490 46
+                       C 520 43, 545 44, 565 48
+                       C 580 51, 592 57, 600 65
+                       L 600 260 L 0 260 Z"/>
+
+                <!-- Tuned curve — Stage 2 ~440hp peak ~6200rpm -->
+                <path class="dyno-curve-tuned"
+                    d="M 0 258
+                       C 60 250, 120 222, 180 182
+                       C 240 146, 290 112, 340 88
+                       C 390 66, 440 52, 490 46
+                       C 520 43, 545 44, 565 48
+                       C 580 51, 592 57, 600 65"/>
+
+                <!-- Peak markers -->
+                <circle cx="550" cy="128" r="3" fill="#4A5568" opacity="0"/>
+                <circle cx="490" cy="46"  r="4" fill="#C8161C" opacity="0" class="dyno-peak-dot"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     REVIEWS
+     ================================================================ -->
+<section id="reviews">
+    <div class="section-eyebrow" data-reveal>What Clients Say</div>
+    <h2 class="section-heading" data-reveal data-reveal-delay="1">CUSTOMER<br>REVIEWS</h2>
+
+    <div class="reviews-grid">
+        <div class="review-card" data-reveal>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Again, I highly recommend this place! The level of expertise and attention to detail is unmatched. These guys truly know their craft and are passionate about what they do."</p>
+            <div class="review-footer">
+                <div class="review-name">Christopher Faeth</div>
+                <div class="review-src">Google Review</div>
+            </div>
+        </div>
+
+        <div class="review-card" data-reveal data-reveal-delay="1">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">"Great work, will be returning for anything else I need done. Honest, professional, and they delivered exactly what was promised — on time and at a fair price."</p>
+            <div class="review-footer">
+                <div class="review-name">Mason</div>
+                <div class="review-src">Google Review</div>
+            </div>
+        </div>
+
+        <div class="rating-card" data-reveal data-reveal-delay="2">
+            <div class="rating-big">5.0</div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-label">Google Average Rating</div>
+            <div style="font-size:12px;color:var(--gray-3);margin-top:6px;">Based on 7+ verified reviews</div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     WHY CHOOSE US
+     ================================================================ -->
+<section id="why">
+    <div class="why-layout">
+        <div>
+            <div class="section-eyebrow" data-reveal>Why Us</div>
+            <h2 class="section-heading" data-reveal data-reveal-delay="1">OLD SCHOOL<br>SKILL.<br>NEW SCHOOL<br>TECH.</h2>
+            <p class="section-sub" style="margin-top:20px;" data-reveal data-reveal-delay="2">Years of hands-on mechanical expertise combined with the latest diagnostic and tuning technology — exceptional results on any vehicle.</p>
+
+            <div class="why-features" data-reveal data-reveal-delay="3">
+                <div class="why-row">
+                    <div class="why-row-num">01</div>
+                    <div>
+                        <h4>10+ Years of Specialized Experience</h4>
+                        <p>Over a decade focused exclusively on European performance platforms.</p>
+                    </div>
+                </div>
+                <div class="why-row">
+                    <div class="why-row-num">02</div>
+                    <div>
+                        <h4>ASE Certified Technicians</h4>
+                        <p>Continuously trained on the latest tuning technologies and techniques.</p>
+                    </div>
+                </div>
+                <div class="why-row">
+                    <div class="why-row-num">03</div>
+                    <div>
+                        <h4>State-of-the-Art Equipment</h4>
+                        <p>Industry-leading diagnostics, dyno, and tuning tools.</p>
+                    </div>
+                </div>
+                <div class="why-row">
+                    <div class="why-row-num">04</div>
+                    <div>
+                        <h4>Classic to Modern Coverage</h4>
+                        <p>Carbureted classics to the latest turbocharged powerplants.</p>
+                    </div>
+                </div>
+                <div class="why-row">
+                    <div class="why-row-num">05</div>
+                    <div>
+                        <h4>Passion for Automotive Excellence</h4>
+                        <p>This isn't just a job — it's our obsession. We treat your car like our own.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="why-card" data-reveal data-reveal-delay="2">
+            <div class="cert-row">
+                <div class="cert-ico">✓</div>
+                <div class="cert-txt">
+                    <h4>ASE Certified Professionals</h4>
+                    <p>Our technicians are certified and continuously trained on the latest technologies.</p>
+                </div>
+            </div>
+            <div class="cert-row">
+                <div class="cert-ico">⚡</div>
+                <div class="cert-txt">
+                    <h4>Custom Dyno Tuning</h4>
+                    <p>Precision dynamometer testing and optimization for maximum verified power.</p>
+                </div>
+            </div>
+            <div class="cert-row">
+                <div class="cert-ico">🔧</div>
+                <div class="cert-txt">
+                    <h4>Full Fabrication Capability</h4>
+                    <p>Custom turbo kits, intercooler piping, and bespoke exhaust work in-house.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- M Stripe Divider -->
+<div class="stripe-divider"><span></span><span></span><span></span></div>
+
+<!-- ================================================================
+     CTA BANNER
+     ================================================================ -->
+<section id="cta-banner">
+    <div class="cta-banner-inner">
+        <h2 class="section-heading" data-reveal>READY TO<br>BOOST?</h2>
+        <p data-reveal data-reveal-delay="1">Schedule a consultation and let's discuss what your vehicle is capable of. From a simple stage tune to a full engine build — we've got you.</p>
+        <div class="cta-actions" data-reveal data-reveal-delay="2">
+            <a href="tel:5619871919" class="btn btn-solid">Call (561) 987-1919</a>
+            <a href="mailto:info@westpalmboost.com" class="btn btn-ghost">
+                Email Us
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     CONTACT
+     ================================================================ -->
+<section id="contact">
+    <div class="section-eyebrow" data-reveal>Find Us</div>
+    <h2 class="section-heading" data-reveal data-reveal-delay="1">GET IN<br>TOUCH</h2>
+
+    <div class="contact-layout">
+        <div>
+            <div class="info-block" data-reveal>
+                <div class="info-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-8-7.3-8-13a8 8 0 0116 0c0 5.7-8 13-8 13z"/><circle cx="12" cy="8" r="3"/></svg>
+                </div>
+                <div>
+                    <div class="info-label">Address</div>
+                    <div class="info-val">8049 Monetary Dr #C7<br>West Palm Beach, FL 33404</div>
+                </div>
+            </div>
+
+            <div class="info-block" data-reveal data-reveal-delay="1">
+                <div class="info-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </div>
+                <div>
+                    <div class="info-label">Phone</div>
+                    <div class="info-val"><a href="tel:5619871919">(561) 987-1919</a></div>
+                </div>
+            </div>
+
+            <div class="info-block" data-reveal data-reveal-delay="2">
+                <div class="info-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                    <div class="info-label">Email</div>
+                    <div class="info-val"><a href="mailto:info@westpalmboost.com">info@westpalmboost.com</a></div>
+                </div>
+            </div>
+
+            <div class="info-block" data-reveal data-reveal-delay="3">
+                <div class="info-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                </div>
+                <div>
+                    <div class="info-label">Hours</div>
+                    <div class="hours-table">
+                        <div class="hours-row"><span class="day">Mon – Fri</span>11:00 AM – 7:00 PM</div>
+                        <div class="hours-row"><span class="day">Saturday</span>Closed</div>
+                        <div class="hours-row"><span class="day">Sunday</span>Closed</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://maps.google.com/?q=8049+Monetary+Dr+C7+West+Palm+Beach+FL+33404" target="_blank" class="btn btn-solid" data-reveal data-reveal-delay="4" style="margin-top:8px;">Get Directions</a>
+        </div>
+
+        <div class="contact-form-box" data-reveal data-reveal-delay="2">
+            <div class="section-eyebrow" style="margin-bottom:12px;">Stay Connected</div>
+            <h3 style="font-family:var(--font-ui);font-size:22px;font-weight:700;margin-bottom:12px;">Join the Boost Community</h3>
+            <p style="font-size:14px;color:var(--gray-2);line-height:1.7;">Exclusive updates on new builds, tuning offers, and track day events — straight to your inbox.</p>
+
+            <div style="margin-top:28px;">
+                <div class="input-row">
+                    <input type="email" class="form-input" placeholder="Enter your email address">
+                    <button class="form-btn">Subscribe</button>
+                </div>
+                <p class="form-hint">No spam. Unsubscribe anytime.</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section-eyebrow" style="margin-bottom:12px;">Schedule a Consultation</div>
+            <p style="font-size:14px;color:var(--gray-2);line-height:1.7;margin-bottom:24px;">Ready to boost your vehicle's performance? Contact us to discuss your project.</p>
+            <a href="tel:5619871919" class="btn btn-solid">Call (561) 987-1919</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <a href="#" class="nav-logo">
+                <img src="logo.webp" alt="West Palm Boost" style="height:80px;">
+            </a>
+            <p class="footer-brand-desc">West Palm Beach's premier European performance tuning and custom turbo specialists. Precision engineering, maximum power.</p>
+        </div>
+        <div>
+            <div class="footer-col-title">Services</div>
+            <ul class="footer-link-list">
+                <li><a href="#services">Turbo Systems</a></li>
+                <li><a href="#services">ECU Tuning</a></li>
+                <li><a href="#services">Engine Building</a></li>
+                <li><a href="#services">Dyno Testing</a></li>
+                <li><a href="#services">Performance Upgrades</a></li>
+                <li><a href="#services">Maintenance</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-col-title">Brands</div>
+            <ul class="footer-link-list">
+                <li><a href="#expertise">BMW</a></li>
+                <li><a href="#expertise">Mercedes-Benz</a></li>
+                <li><a href="#expertise">Audi</a></li>
+                <li><a href="#expertise">Porsche</a></li>
+                <li><a href="#expertise">Volkswagen</a></li>
+                <li><a href="#expertise">Mini Cooper</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-col-title">Contact</div>
+            <ul class="footer-link-list">
+                <li><a href="tel:5619871919">(561) 987-1919</a></li>
+                <li><a href="mailto:info@westpalmboost.com">info@westpalmboost.com</a></li>
+                <li><a href="#">8049 Monetary Dr #C7</a></li>
+                <li><a href="#">West Palm Beach, FL 33404</a></li>
+                <li><a href="#">Mon–Fri: 11AM–7PM</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2024 West Palm Boost. All rights reserved.</p>
+        <p><a href="mailto:info@westpalmboost.com">info@westpalmboost.com</a> &nbsp;·&nbsp; <a href="tel:5619871919">(561) 987-1919</a></p>
+    </div>
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+     ================================================================ -->
+<script>
+(function() {
+    'use strict';
+
+    /* ----------------------------------------------------------
+       NAV SCROLL BEHAVIOR
+    ---------------------------------------------------------- */
+    const nav = document.getElementById('nav');
+    function updateNav() {
+        nav.classList.toggle('stuck', window.scrollY > 60);
+    }
+
+    /* ----------------------------------------------------------
+       MOBILE NAV HAMBURGER
+    ---------------------------------------------------------- */
+    const mobileNav    = document.getElementById('mobile-nav');
+    const navToggle    = document.querySelector('.nav-toggle');
+    let menuOpen = false;
+
+    function toggleMenu(force) {
+        menuOpen = force !== undefined ? force : !menuOpen;
+        mobileNav.classList.toggle('open', menuOpen);
+        navToggle.classList.toggle('open', menuOpen);
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+    }
+
+    navToggle.addEventListener('click', () => toggleMenu());
+
+    mobileNav.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Close on backdrop tap (outside links)
+    mobileNav.addEventListener('click', e => {
+        if (e.target === mobileNav) toggleMenu(false);
+    });
+
+    /* ----------------------------------------------------------
+       REVEAL ON SCROLL
+    ---------------------------------------------------------- */
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('in-view');
+                revealObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObs.observe(el));
+
+    /* ----------------------------------------------------------
+       COUNT-UP
+    ---------------------------------------------------------- */
+    const countObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            e.target.querySelectorAll('.counter').forEach(el => {
+                const target = parseInt(el.dataset.t, 10);
+                const dur = 1800;
+                const step = 16;
+                const inc = target / (dur / step);
+                let cur = 0;
+                const timer = setInterval(() => {
+                    cur = Math.min(cur + inc, target);
+                    el.textContent = Math.floor(cur);
+                    if (cur >= target) clearInterval(timer);
+                }, step);
+            });
+            countObs.unobserve(e.target);
+        });
+    }, { threshold: 0.5 });
+    const statsEl = document.getElementById('stats');
+    if (statsEl) countObs.observe(statsEl);
+
+
+    /* ----------------------------------------------------------
+       2. INTRO SCREEN
+    ---------------------------------------------------------- */
+    const intro = document.getElementById('intro');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+        intro.classList.add('exit');
+        document.body.style.overflow = '';
+        document.body.classList.add('hero-revealed');
+        setTimeout(() => { intro.style.display = 'none'; }, 1000);
+    }, 2400);
+
+
+    /* ----------------------------------------------------------
+       3. 3D CARD TILT
+    ---------------------------------------------------------- */
+    document.querySelectorAll('.svc-card').forEach(card => {
+        card.addEventListener('mouseenter', () => card.classList.add('tilting'));
+        card.addEventListener('mouseleave', () => {
+            card.classList.remove('tilting');
+            card.style.transform = '';
+            card.style.setProperty('--mx', '50%');
+            card.style.setProperty('--my', '50%');
+        });
+        card.addEventListener('mousemove', e => {
+            const r   = card.getBoundingClientRect();
+            const x   = (e.clientX - r.left) / r.width  - 0.5;
+            const y   = (e.clientY - r.top)  / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(12px)`;
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top)  + 'px');
+        });
+    });
+
+    /* ----------------------------------------------------------
+       4. SPLIT-TEXT — section headings animate char-by-char
+    ---------------------------------------------------------- */
+    function splitHeading(el) {
+        if (el.dataset.split) return;
+        el.dataset.split = '1';
+        const nodes = Array.from(el.childNodes);
+        el.innerHTML = '';
+        let i = 0;
+        nodes.forEach(node => {
+            if (node.nodeType === 3) { // text node
+                node.textContent.split('').forEach(ch => {
+                    if (ch === ' ') { el.appendChild(document.createTextNode(' ')); return; }
+                    const wrap = document.createElement('span');
+                    wrap.className = 'char-wrap';
+                    const inner = document.createElement('span');
+                    inner.className = 'char';
+                    inner.style.animationDelay = `${i * 0.036}s`;
+                    inner.textContent = ch;
+                    wrap.appendChild(inner);
+                    el.appendChild(wrap);
+                    i++;
+                });
+            } else if (node.nodeName === 'BR') {
+                el.appendChild(document.createElement('br'));
+            } else if (node.nodeType === 1) {
+                const wrap = document.createElement('span');
+                wrap.className = node.className;
+                node.textContent.split('').forEach(ch => {
+                    const cw = document.createElement('span');
+                    cw.className = 'char-wrap';
+                    const inner = document.createElement('span');
+                    inner.className = 'char';
+                    inner.style.animationDelay = `${i * 0.036}s`;
+                    inner.textContent = ch;
+                    cw.appendChild(inner);
+                    wrap.appendChild(cw);
+                    i++;
+                });
+                el.appendChild(wrap);
+            }
+        });
+    }
+
+    const splitObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            splitHeading(e.target);
+            splitObs.unobserve(e.target);
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.section-heading').forEach(h => splitObs.observe(h));
+
+    /* ----------------------------------------------------------
+       7. DYNO GRAPH
+    ---------------------------------------------------------- */
+    const dynoSection = document.getElementById('dyno');
+    const dynoObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                dynoSection.classList.add('in-view');
+                dynoObs.unobserve(dynoSection);
+            }
+        });
+    }, { threshold: 0.35 });
+    if (dynoSection) dynoObs.observe(dynoSection);
+
+
+    /* ----------------------------------------------------------
+       SERVICE CARD SPOTLIGHT (existing, kept compatible with tilt)
+    ---------------------------------------------------------- */
+
+    /* ----------------------------------------------------------
+       CANVAS HELPERS
+    ---------------------------------------------------------- */
+    function fitCanvas(canvas) {
+        const parent = canvas.parentElement;
+        canvas.width  = parent ? parent.clientWidth  : document.documentElement.clientWidth;
+        canvas.height = parent ? parent.clientHeight : document.documentElement.clientHeight;
+    }
+    function drawCover(ctx, img, canvas) {
+        if (!img || !img.complete || !img.naturalWidth) return;
+        const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+        const x = (canvas.width  - img.naturalWidth  * scale) / 2;
+        const y = (canvas.height - img.naturalHeight * scale) / 2;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, x, y, img.naturalWidth * scale, img.naturalHeight * scale);
+    }
+
+    /* ----------------------------------------------------------
+       HERO FRAMES — BMW video
+       Mobile: frames-hero-mobile/ (640×360, ~6MB)
+       Desktop: frames-hero/ (1280×720, ~24MB)
+    ---------------------------------------------------------- */
+    const HERO_FRAME_COUNT = 192;
+    const heroFrames = [];
+    const heroFrameDir = document.documentElement.clientWidth <= 768 ? 'frames-hero-mobile' : 'frames-hero';
+
+    for (let i = 1; i <= HERO_FRAME_COUNT; i++) {
+        const img = new Image();
+        img.src = `${heroFrameDir}/frame_${String(i).padStart(4, '0')}.jpg`;
+        img.onload = img.onerror = () => {};
+        heroFrames.push(img);
+    }
+
+    /* ----------------------------------------------------------
+       TURBO FRAMES — scroll scene (frames/)
+    ---------------------------------------------------------- */
+    const FRAME_COUNT = 96;
+    const frames = [];
+    let loadedCount = 0;
+
+    for (let i = 1; i <= FRAME_COUNT; i++) {
+        const img = new Image();
+        img.src = `frames/frame_${String(i).padStart(4, '0')}.jpg`;
+        img.onload = img.onerror = () => loadedCount++;
+        frames.push(img);
+    }
+
+    /* ----------------------------------------------------------
+       HERO CANVAS — scroll-driven BMW video
+    ---------------------------------------------------------- */
+    const heroCanvas = document.getElementById('hero-canvas');
+    const heroCtx    = heroCanvas ? heroCanvas.getContext('2d') : null;
+    const heroWrap   = document.getElementById('hero-wrap');
+
+    if (heroCanvas) {
+        fitCanvas(heroCanvas);
+        window.addEventListener('resize', () => {
+            fitCanvas(heroCanvas);
+            updateHero();
+        }, { passive: true });
+        const f0 = heroFrames[0];
+        if (f0) { f0.onload = () => drawCover(heroCtx, f0, heroCanvas); if (f0.complete) drawCover(heroCtx, f0, heroCanvas); }
+    }
+
+    function updateHero() {
+        if (!heroWrap || !heroCanvas) return;
+        const scrolled = Math.max(0, window.scrollY - heroWrapTop);
+        const prog     = Math.min(1, scrolled / heroWrapScrollH);
+        const idx      = Math.min(Math.floor(prog * (heroFrames.length - 1)), heroFrames.length - 1);
+        const fr       = heroFrames[idx];
+        if (fr && fr.complete && fr.naturalWidth) drawCover(heroCtx, fr, heroCanvas);
+    }
+
+    /* ----------------------------------------------------------
+       SCENE SCROLL ANIMATION — turbo reveal
+    ---------------------------------------------------------- */
+    const sceneWrap   = document.getElementById('scene-wrap');
+    const sceneCanvas = document.getElementById('scene-canvas');
+    const sceneCtx    = sceneCanvas ? sceneCanvas.getContext('2d') : null;
+    const sceneTitle  = document.getElementById('scene-title');
+    const sceneSub    = document.getElementById('scene-sub');
+    const sceneStripe = document.getElementById('scene-stripe');
+    const sceneCaption = document.getElementById('scene-caption');
+
+    if (sceneCanvas) {
+        fitCanvas(sceneCanvas);
+        window.addEventListener('resize', () => {
+            fitCanvas(sceneCanvas);
+            updateScene();
+        }, { passive: true });
+    }
+
+    // Text beats tied to scroll progress through scene
+    const beats = [
+        { at: 0.00, title: '',                    sub: '' },
+        { at: 0.18, title: 'PRECISION BUILT',     sub: 'Every Component. Every Detail.' },
+        { at: 0.38, title: 'MAXIMUM PRESSURE',    sub: 'Boost Engineered to Perform' },
+        { at: 0.58, title: 'MAXIMUM POWER',       sub: 'Unleash What Your Car Is Capable Of' },
+        { at: 0.78, title: 'WEST PALM BOOST',     sub: '8049 Monetary Dr · West Palm Beach, FL' },
+    ];
+
+    let lastBeatIdx = -1;
+
+    function updateScene() {
+        if (!sceneWrap || !sceneCanvas) return;
+        const scrolled = Math.max(0, window.scrollY - sceneWrapTop);
+        const prog     = Math.min(1, scrolled / sceneWrapScrollH);
+
+        // Draw frame
+        if (frames.length > 0) {
+            const idx = Math.min(Math.floor(prog * (frames.length - 1)), frames.length - 1);
+            const fr  = frames[idx];
+            if (fr && fr.complete && fr.naturalWidth) drawCover(sceneCtx, fr, sceneCanvas);
+        }
+
+        // Beat text
+        let beatIdx = 0;
+        for (let i = 0; i < beats.length; i++) {
+            if (prog >= beats[i].at) beatIdx = i;
+        }
+        if (beatIdx !== lastBeatIdx) {
+            lastBeatIdx = beatIdx;
+            const beat = beats[beatIdx];
+            if (sceneTitle) {
+                sceneCaption.style.opacity = '0';
+                sceneCaption.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    sceneTitle.textContent = beat.title;
+                    if (sceneSub) sceneSub.textContent = beat.sub;
+                    if (sceneStripe) sceneStripe.style.display = beat.title ? 'flex' : 'none';
+                    sceneCaption.style.opacity = beat.title ? '1' : '0';
+                    sceneCaption.style.transform = 'translateY(0)';
+                }, 160);
+            }
+        }
+    }
+
+    /* ----------------------------------------------------------
+       CACHED POSITIONS — avoids getBoundingClientRect on scroll
+    ---------------------------------------------------------- */
+    let heroWrapTop = 0, heroWrapScrollH = 1;
+    let sceneWrapTop = 0, sceneWrapScrollH = 1;
+
+    function cachePositions() {
+        if (heroWrap) {
+            heroWrapTop     = heroWrap.offsetTop;
+            heroWrapScrollH = Math.max(1, heroWrap.offsetHeight - window.innerHeight);
+        }
+        if (sceneWrap) {
+            sceneWrapTop     = sceneWrap.offsetTop;
+            sceneWrapScrollH = Math.max(1, sceneWrap.offsetHeight - window.innerHeight);
+        }
+    }
+    cachePositions();
+    window.addEventListener('resize', cachePositions, { passive: true });
+
+    /* ----------------------------------------------------------
+       SINGLE RAF-GATED SCROLL HANDLER
+    ---------------------------------------------------------- */
+    let scrollRafPending = false;
+    window.addEventListener('scroll', () => {
+        if (!scrollRafPending) {
+            scrollRafPending = true;
+            requestAnimationFrame(() => {
+                scrollRafPending = false;
+                updateNav();
+                updateHero();
+                updateScene();
+            });
+        }
+    }, { passive: true });
+
+    updateHero();
+    updateScene();
+
+    // Fallback: if no frames loaded, show a pulsing blue gradient in scene
+    setTimeout(() => {
+        if (!framesReady && sceneCtx && sceneCanvas) {
+            const grd = sceneCtx.createRadialGradient(
+                sceneCanvas.width / 2, sceneCanvas.height / 2, 0,
+                sceneCanvas.width / 2, sceneCanvas.height / 2, sceneCanvas.width * 0.6
+            );
+            grd.addColorStop(0, '#001E50');
+            grd.addColorStop(0.5, '#0a0d16');
+            grd.addColorStop(1, '#080A10');
+            sceneCtx.fillStyle = grd;
+            sceneCtx.fillRect(0, 0, sceneCanvas.width, sceneCanvas.height);
+        }
+    }, 3000);
+
+})();
+</script>
+
+</body>
+</html>
