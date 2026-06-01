@@ -2638,9 +2638,9 @@
        CANVAS HELPERS
     ---------------------------------------------------------- */
     function fitCanvas(canvas) {
-        const parent = canvas.parentElement;
-        canvas.width  = parent ? parent.clientWidth  : document.documentElement.clientWidth;
-        canvas.height = parent ? parent.clientHeight : document.documentElement.clientHeight;
+        const vp = window.visualViewport;
+        canvas.width  = vp ? Math.round(vp.width)  : document.documentElement.clientWidth;
+        canvas.height = vp ? Math.round(vp.height) : document.documentElement.clientHeight;
     }
     function drawCover(ctx, img, canvas) {
         if (!img || !img.complete || !img.naturalWidth) return;
@@ -2808,6 +2808,17 @@
 
     updateHero();
     updateScene();
+
+    // Redraw canvases on zoom (visualViewport resize)
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+            fitCanvas(heroCanvas);
+            fitCanvas(sceneCanvas);
+            cachePositions();
+            updateHero();
+            updateScene();
+        });
+    }
 
     // Fallback: if no frames loaded, show a pulsing blue gradient in scene
     setTimeout(() => {
